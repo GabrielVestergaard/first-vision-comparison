@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seeing Through Four Lenses — First Vision Accounts</title>
+<style>
+  /* ── Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --border: #ddd8ce;
+    --text: #2b2417;
+    --muted: #7a6e5e;
+    --accent: #6b4c28;
+
+    /* Theme colours */
+    --c-purpose:     #d4edda; --cb-purpose:     #1a7a39;
+    --c-light:       #fff3cd; --cb-light:       #8a6000;
+    --c-personages:  #cce5ff; --cb-personages:  #00407a;
+    --c-opposition:  #f8d7da; --cb-opposition:  #7a0010;
+    --c-forgiveness: #e2d9f3; --cb-forgiveness: #4a1a7a;
+    --c-church:      #fde8d0; --cb-church:      #7a3800;
+    --c-angels:      #d1ecf1; --cb-angels:      #0c5460;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: #111;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: 0 1.5rem;
+    height: 48px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  .navbar-brand {
+    font-size: .85rem;
+    color: #aaa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin-right: .75rem;
+    white-space: nowrap;
+    letter-spacing: .01em;
+  }
+  .navbar-brand span { color: #fff; font-weight: 600; }
+  .navbar-divider {
+    width: 1px;
+    height: 20px;
+    background: #333;
+    margin: 0 .5rem;
+  }
+  .nav-link {
+    color: #ccc;
+    text-decoration: none;
+    font-size: .82rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: .35rem .75rem;
+    border-radius: 6px;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .nav-link:hover { background: #2a2a2a; color: #fff; }
+  .nav-link.active-section { background: #2a2a2a; color: #fff; }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+  }
+  .site-header h1 {
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: normal;
+    letter-spacing: .03em;
+    margin-bottom: .4rem;
+  }
+  .site-header .subtitle {
+    font-size: .9rem;
+    opacity: .85;
+    font-style: italic;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    max-width: 820px;
+    margin: 1.8rem auto 0;
+    padding: 0 1.5rem 1.5rem;
+    font-size: .95rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .intro p + p { margin-top: .75rem; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    position: sticky;
+    top: 48px;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: .65rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+  }
+  .filter-bar .label {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-right: .3rem;
+    white-space: nowrap;
+  }
+  .filter-btn {
+    border: 2px solid;
+    border-radius: 20px;
+    padding: .3rem .85rem;
+    font-size: .8rem;
+    cursor: pointer;
+    background: transparent;
+    font-family: inherit;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .filter-btn[data-theme="purpose"]     { border-color: var(--cb-purpose);     color: var(--cb-purpose); }
+  .filter-btn[data-theme="light"]       { border-color: var(--cb-light);       color: var(--cb-light); }
+  .filter-btn[data-theme="personages"]  { border-color: var(--cb-personages);  color: var(--cb-personages); }
+  .filter-btn[data-theme="opposition"]  { border-color: var(--cb-opposition);  color: var(--cb-opposition); }
+  .filter-btn[data-theme="forgiveness"] { border-color: var(--cb-forgiveness); color: var(--cb-forgiveness); }
+  .filter-btn[data-theme="church"]      { border-color: var(--cb-church);      color: var(--cb-church); }
+  .filter-btn[data-theme="angels"]      { border-color: var(--cb-angels);      color: var(--cb-angels); }
+
+  .filter-btn.active[data-theme="purpose"]     { background: var(--c-purpose);     color: var(--cb-purpose); }
+  .filter-btn.active[data-theme="light"]       { background: var(--c-light);       color: var(--cb-light); }
+  .filter-btn.active[data-theme="personages"]  { background: var(--c-personages);  color: var(--cb-personages); }
+  .filter-btn.active[data-theme="opposition"]  { background: var(--c-opposition);  color: var(--cb-opposition); }
+  .filter-btn.active[data-theme="forgiveness"] { background: var(--c-forgiveness); color: var(--cb-forgiveness); }
+  .filter-btn.active[data-theme="church"]      { background: var(--c-church);      color: var(--cb-church); }
+  .filter-btn.active[data-theme="angels"]      { background: var(--c-angels);      color: var(--cb-angels); }
+
+  .clear-btn {
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: .3rem .85rem;
+    font-size: .8rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    margin-left: auto;
+  }
+  .clear-btn:hover { background: var(--border); }
+
+  /* ── ACCOUNT GRID ── */
+  .accounts-wrapper {
+    overflow-x: auto;
+    padding: 0 1rem 2rem;
+  }
+  .accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 1.2rem;
+  }
+
+  /* ── ACCOUNT HEADER ── */
+  .account-col {
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+  .account-head {
+    padding: 1rem 1.1rem .85rem;
+    border-bottom: 2px solid var(--border);
+    background: #f5f1eb;
+    cursor: pointer;
+    user-select: none;
+    min-height: 160px;
+  }
+  .account-head:hover { background: #ede8df; }
+  .account-year {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .account-title {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .25rem;
+    font-style: italic;
+  }
+  .account-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .6rem;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .7rem;
+    padding: .15rem .5rem;
+    border-radius: 10px;
+    background: #e8e2d8;
+    color: var(--muted);
+  }
+
+  /* ── POPOVER (account metadata) ── */
+  .meta-popover {
+    display: none;
+    position: absolute;
+    z-index: 200;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    width: 280px;
+    font-size: .85rem;
+    line-height: 1.6;
+  }
+  .meta-popover.open { display: block; }
+  .meta-popover h3 { font-size: .95rem; margin-bottom: .6rem; color: var(--accent); }
+  .meta-popover dt { font-weight: bold; color: var(--text); margin-top: .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+  .meta-popover dd { color: var(--muted); }
+
+  /* ── ACCOUNT BODY ── */
+  .account-body {
+    padding: 1.1rem 1.1rem 2rem;
+    font-size: .88rem;
+    line-height: 1.85;
+  }
+  .account-body p + p { margin-top: .9rem; }
+
+  /* ── HIGHLIGHT SPANS ── */
+  [data-theme] {
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin: 0 1px;
+    cursor: help;
+    position: relative;
+    transition: background .3s, box-shadow .3s, opacity .3s;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  body.filtering [data-theme] { opacity: .25; }
+  body.filtering [data-theme].active { opacity: 1; }
+
+  [data-theme].active:hover { filter: brightness(0.93); }
+
+  [data-theme="purpose"].active     { background: #b7f5cb; box-shadow: 0 0 0 2px var(--cb-purpose), 0 3px 10px rgba(26,122,57,.25); color: #0e4d22; }
+  [data-theme="light"].active       { background: #ffe97a; box-shadow: 0 0 0 2px var(--cb-light),   0 3px 10px rgba(138,96,0,.25);  color: #5a3d00; }
+  [data-theme="personages"].active  { background: #a8d4ff; box-shadow: 0 0 0 2px var(--cb-personages), 0 3px 10px rgba(0,64,122,.25); color: #00305c; }
+  [data-theme="opposition"].active  { background: #ffb3ba; box-shadow: 0 0 0 2px var(--cb-opposition),  0 3px 10px rgba(122,0,16,.25); color: #5c0008; }
+  [data-theme="forgiveness"].active { background: #d5bfff; box-shadow: 0 0 0 2px var(--cb-forgiveness), 0 3px 10px rgba(74,26,122,.25); color: #2e0d5c; }
+  [data-theme="church"].active      { background: #ffc97a; box-shadow: 0 0 0 2px var(--cb-church),  0 3px 10px rgba(122,56,0,.25);  color: #5c2800; }
+  [data-theme="angels"].active      { background: #8fe8f3; box-shadow: 0 0 0 2px var(--cb-angels),  0 3px 10px rgba(12,84,96,.25);  color: #063a42; }
+
+  /* ── TOOLTIP ── */
+  .tooltip {
+    display: none;
+    position: fixed;
+    z-index: 300;
+    background: #1a1410;
+    color: #f5f1eb;
+    border-radius: 6px;
+    padding: .6rem .9rem;
+    font-size: .8rem;
+    line-height: 1.5;
+    max-width: 280px;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  }
+  .tooltip.visible { display: block; }
+  .tooltip-label {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    opacity: .7;
+    margin-bottom: .2rem;
+  }
+
+  /* ── ABSENT NOTE ── */
+  .absent {
+    font-style: italic;
+    color: var(--muted);
+    font-size: .82rem;
+    padding: .5rem .75rem;
+    background: #f5f1eb;
+    border-left: 3px solid var(--border);
+    border-radius: 3px;
+    margin-top: .75rem;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison-section {
+    max-width: 960px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .comparison-section h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: .5rem;
+    margin-bottom: 1.2rem;
+  }
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+  }
+  .comparison-table th {
+    padding: .6rem .85rem;
+    text-align: left;
+    background: #f5f1eb;
+    border: 1px solid var(--border);
+    font-weight: bold;
+    color: var(--accent);
+  }
+  .comparison-table td {
+    padding: .6rem .85rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .comparison-table tr:nth-child(even) td { background: #faf8f4; }
+  .yes  { color: #1a7a39; font-weight: bold; }
+  .no   { color: #aaa; }
+  .note { font-style: italic; color: var(--muted); }
+
+  /* ── SOURCES ── */
+  .sources-section {
+    background: #f5f1eb;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .sources-section h3 { color: var(--accent); margin-bottom: .6rem; font-size: .95rem; }
+  .sources-section a { color: var(--accent); }
+  .sources-section ol { padding-left: 1.3rem; }
+  .sources-section li + li { margin-top: .4rem; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand"><span>Four Lenses</span></div>
+  <div class="navbar-divider"></div>
+  <a class="nav-link" href="#accounts">The Accounts</a>
+  <a class="nav-link" href="#comparison">Comparison Table</a>
+  <a class="nav-link" href="#sources">Sources</a>
+</nav>
+
+<!-- HEADER -->
+<header class="site-header" id="top">
+  <h1>Seeing Through Four Lenses</h1>
+  <p class="subtitle">An interactive comparison of Joseph Smith's four primary accounts of the First Vision</p>
+</header>
+
+<!-- INTRO -->
+<div class="intro">
+  <p>Joseph Smith described his First Vision on multiple occasions across two decades, to different audiences and for different purposes. Each retelling emphasizes different aspects of the event — which is exactly what historians expect from any honest human memory. This tool places the four primary firsthand accounts side by side so you can see where they agree, where they add new details, and where the wording shifts.</p>
+  <p><strong>How to use:</strong> Click any <em>theme button</em> below to highlight that theme across all four accounts. Hover over a highlighted phrase to read a contextual note. Click an account's year header to see its background and context.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="label">Highlight theme:</span>
+  <button class="filter-btn" data-theme="purpose">Why He Prayed</button>
+  <button class="filter-btn" data-theme="light">The Light</button>
+  <button class="filter-btn" data-theme="personages">Who Appeared</button>
+  <button class="filter-btn" data-theme="opposition">Opposition / Darkness</button>
+  <button class="filter-btn" data-theme="forgiveness">Forgiveness of Sins</button>
+  <button class="filter-btn" data-theme="church">Which Church?</button>
+  <button class="filter-btn" data-theme="angels">Angels</button>
+  <button class="clear-btn" id="clearBtn">Clear all</button>
+</div>
+
+<!-- FLOATING HINT PILL -->
+<div id="hintPill" style="
+  display: none;
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  z-index: 500;
+  background: #1a1410;
+  color: #f5f1eb;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 4px 20px rgba(0,0,0,.35);
+  pointer-events: none;
+  letter-spacing: .01em;
+  opacity: 0;
+  transition: opacity .35s ease;
+">
+  💬 &nbsp;Hover highlighted text for notes
+</div>
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-label" id="tooltip-label"></div>
+  <div id="tooltip-text"></div>
+</div>
+
+<!-- ACCOUNTS -->
+<div class="accounts-wrapper" id="accounts">
+  <div class="accounts-grid">
+
+    <!-- ══════════════ 1832 ══════════════ -->
+    <div class="account-col" style="position:relative;">
+      <div class="account-head" data-popover="pop-1832">
+        <div class="account-year">1832</div>
+        <div class="account-title">Circa Summer 1832 History</div>
+        <div class="account-badges">
+          <span class="badge">Earliest known</span>
+          <span class="badge">Joseph's own hand</span>
+          <span class="badge">Unpublished</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.5rem;">▼ Click for context</div>
+      </div>
+      <div class="meta-popover" id="pop-1832">
+        <h3>About this account</h3>
+        <dl>
+          <dt>Date</dt><dd>Circa summer 1832</dd>
+          <dt>Author / Scribe</dt><dd>Joseph Smith (in his own hand); Frederick G. Williams also wrote portions</dd>
+          <dt>Audience</dt><dd>Personal — part of his private autobiography</dd>
+          <dt>Published?</dt><dd>No; rediscovered by historians in the 1960s</dd>
+          <dt>Found in</dt><dd>Joseph Smith's "Letterbook A," now held in the Church History Library</dd>
+          <dt>Key emphasis</dt><dd>Personal spiritual journey; conviction of sin; seeking forgiveness and mercy</dd>
+        </dl>
+      </div>
+      <div class="account-body">
+        <p><span data-theme="purpose" data-note="WHY HE PRAYED — 1832: Joseph's primary concern was personal sin and moral conviction. Forgiveness, not denominational confusion, is the stated motive here.">At about the age of twelve years, my mind became seriously impressed with regard to the all-important concerns for the welfare of my immortal soul, which led me to searching the scriptures.</span> My intimate acquaintance with those of different denominations led me to marvel exceedingly, for I discovered that they did not adorn their profession by a holy walk and godly conversation agreeable to what I found contained in that sacred depository. This was a grief to my soul.</p>
+
+        <p>Thus, from the age of twelve years to fifteen I pondered many things in my heart concerning the situation of the world of mankind, the contentions and divisions, the wickedness and abominations, and the darkness which pervaded the minds of mankind. <span data-theme="purpose" data-note="WHY HE PRAYED — 1832: 'I became convicted of my sins' is the unique spiritual emphasis of this account. It is not primarily about finding the right church, but about seeking personal redemption.">My mind became exceedingly distressed, for I became convicted of my sins, and by searching the scriptures I found that mankind did not come unto the Lord but that they had apostatized from the true and living faith, and there was no society or denomination that was built upon the gospel of Jesus Christ as recorded in the New Testament. I felt to mourn for my own sins and for the sins of the world.</span></p>
+
+        <p>For I looked upon the sun, the glorious luminary of the earth, and also the moon, rolling in their majesty through the heavens, and also the stars shining in their courses, and the earth also upon which I stood, and the beasts of the field, and the fowls of heaven, and the fish of the waters, and also man walking forth upon the face of the earth in majesty and in the strength of beauty… And when I considered upon these things, my heart exclaimed, "Well hath the wise man said, 'It is a fool that saith in his heart, there is no God.'"</p>
+
+        <p>Therefore, <span data-theme="purpose" data-note="WHY HE PRAYED — 1832: Joseph prays out of desperation — 'there was none else to whom I could go and obtain mercy.' The motive is mercy and forgiveness, not guidance on church membership.">I cried unto the Lord for mercy, for there was none else to whom I could go and obtain mercy.</span> And the Lord heard my cry in the wilderness, and while in the attitude of calling upon the Lord, <span data-theme="age" data-note="AGE NOTE — 1832 says 'sixteenth year of my age.' In 19th-century usage, this means he had completed 15 years and was in his 16th year — equivalent to age 15. Later accounts say 'about fourteen.' Scholars note this is a genuine difference, likely because Joseph was recalling from memory 12 years later.">in the sixteenth year of my age,</span> <span data-theme="light" data-note="THE LIGHT — 1832: 'A pillar of light above the brightness of the sun at noonday.' All four accounts describe a brilliant light surpassing the sun; this is one of the most consistent elements across all accounts.">a pillar of light above the brightness of the sun at noonday came down from above and rested upon me.</span> I was filled with the spirit of God, and <span data-theme="personages" data-note="WHO APPEARED — 1832: 'The Lord opened the heavens upon me and I saw the Lord.' This is the most discussed difference: only one Lord is explicitly named. Scholars debate whether both the Father and Son are implied (the first 'Lord' being the Father, the second being Christ who speaks). Three of the four accounts clearly describe two beings.">the Lord opened the heavens upon me and I saw the Lord.</span></p>
+
+        <p><span data-theme="forgiveness" data-note="FORGIVENESS — 1832: This is the only account that places forgiveness at the very center. The first thing the Lord says is 'thy sins are forgiven thee.' This aligns with the stated motive — Joseph came seeking mercy, and that is exactly what he received.">And he spake unto me, saying, "Joseph, my son, thy sins are forgiven thee. Go thy way, walk in my statutes, and keep my commandments. Behold, I am the Lord of glory. I was crucified for the world, that all those who believe on my name may have eternal life."</span></p>
+
+        <p><span data-theme="church" data-note="WHICH CHURCH — 1832: The Lord does not answer a specific 'which church to join' question. Instead, he condemns the spiritual state of the world generally: 'none doeth good, no, not one. They have turned aside from the gospel.' The 'which church' question is implied but not the central focus.">Behold, the world lieth in sin at this time, and none doeth good, no, not one. They have turned aside from the gospel and keep not my commandments. They draw near to me with their lips while their hearts are far from me.</span></p>
+
+        <p class="absent">⟨ No opposition / darkness described before the vision ⟩</p>
+        <p class="absent">⟨ No mention of angels ⟩</p>
+        <p class="absent">⟨ No explicit 'which church to join' question asked ⟩</p>
+
+        <p>My soul was filled with love, and for many days I could rejoice with great joy. The Lord was with me, but I could find none that would believe the heavenly vision. Nevertheless, I pondered these things in my heart.</p>
+      </div>
+    </div>
+
+    <!-- ══════════════ 1835 ══════════════ -->
+    <div class="account-col" style="position:relative;">
+      <div class="account-head" data-popover="pop-1835">
+        <div class="account-year">1835</div>
+        <div class="account-title">Journal, 9–11 November 1835</div>
+        <div class="account-badges">
+          <span class="badge">Oral telling</span>
+          <span class="badge">Scribe: Warren Parrish</span>
+          <span class="badge">Mentions angels</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.5rem;">▼ Click for context</div>
+      </div>
+      <div class="meta-popover" id="pop-1835">
+        <h3>About this account</h3>
+        <dl>
+          <dt>Date</dt><dd>November 9–11, 1835</dd>
+          <dt>Author / Scribe</dt><dd>Joseph Smith told it verbally; scribe Warren Parrish wrote it in his journal</dd>
+          <dt>Audience</dt><dd>Robert Matthews (a visitor to Kirtland, Ohio, also known as "Joshua the Jewish minister")</dd>
+          <dt>Published?</dt><dd>No; rediscovered in the 20th century</dd>
+          <dt>Found in</dt><dd>Joseph Smith's 1835–36 journal, Church History Library</dd>
+          <dt>Key emphasis</dt><dd>Which church is right; also uniquely mentions "many angels" and describes opposition before the vision</dd>
+        </dl>
+      </div>
+      <div class="account-body">
+        <p><span data-theme="purpose" data-note="WHY HE PRAYED — 1835: The motive here shifts. Joseph says he was 'wrought up' about religion and 'knew not who was right or who was wrong.' This aligns more with the 1838 and 1842 emphasis on denominational confusion, though forgiveness also appears later.">Being wrought up in my mind respecting the subject of religion, and looking at the different systems taught the children of men, I knew not who was right or who was wrong. And considering it of the first importance that I should be right in matters that involve eternal consequences,</span> being thus perplexed in mind I retired to the silent grove and bowed down before the Lord, under a realizing sense that he had said (if the Bible be true), "Ask, and you shall receive; knock, and it shall be opened; seek, and you shall find," and again, "If any man lack wisdom, let him ask of God, who giveth to all men liberally, and upbraideth not."</p>
+
+        <p>Information was what I most desired at this time, and with a fixed determination to obtain it, I called upon the Lord for the first time in the place above stated. <span data-theme="opposition" data-note="OPPOSITION — 1835: Joseph describes his tongue being 'swollen' so he couldn't speak, and hears footsteps approaching from behind. This physical opposition before the vision is described differently from the 1838 account (which calls it 'thick darkness' and an actual spiritual being). Here it reads as more ambiguous — perhaps physical, perhaps supernatural.">Or in other words, I made a fruitless attempt to pray; my tongue seemed to be swollen in my mouth, so that I could not utter. I heard a noise behind me, like some person walking towards me. I strove again to pray but could not. The noise of walking seemed to draw nearer. I sprung up on my feet and looked around but saw no person or thing that was calculated to produce the noise of walking.</span></p>
+
+        <p>I kneeled again. My mouth was opened and my tongue liberated, and I called on the Lord in mighty prayer. <span data-theme="light" data-note="THE LIGHT — 1835: Described as 'a pillar of fire.' All four accounts describe a brilliant column of light; this is the only one that calls it 'fire' rather than 'light.' The description of fire is consistent with Old Testament theophanies (burning bush, pillar of fire in the wilderness).">A pillar of fire appeared above my head. It presently rested down upon me and filled me with joy unspeakable.</span> <span data-theme="personages" data-note="WHO APPEARED — 1835: Two distinct personages are clearly described: one appears first, then 'another personage soon appeared, like unto the first.' The second speaks to Joseph. The first apparently testifies that Jesus Christ is the Son of God. This is one of three accounts to clearly describe two separate beings.">A personage appeared in the midst of this pillar of flame, which was spread all around and yet nothing consumed. Another personage soon appeared, like unto the first. He said unto me, "Thy sins are forgiven thee." He testified unto me that Jesus Christ is the son of God.</span></p>
+
+        <p><span data-theme="forgiveness" data-note="FORGIVENESS — 1835: Forgiveness appears again here: 'Thy sins are forgiven thee.' This is the second of two accounts (alongside 1832) that explicitly records the forgiveness message. Interestingly, the 1838 and 1842 accounts — both written for a wider public audience — do not mention it.">He said unto me, "Thy sins are forgiven thee." He testified unto me that Jesus Christ is the son of God.</span></p>
+
+        <p><span data-theme="angels" data-note="ANGELS — 1835: This is the only account that mentions angels. 'I saw many angels in this vision.' No other firsthand account records this detail. Scholars suggest Joseph may have been sharing information appropriate to his audience (Matthews was interested in visions), or that angels were present but simply not mentioned in other retellings.">And I saw many angels in this vision.</span> I was about <span data-theme="age" data-note="AGE NOTE — 1835: 'About fourteen years old' — consistent with the 1842 account and near to the 1838 account. The 1832 account's 'sixteenth year' is the outlier.">fourteen years old</span> when I received this first communication.</p>
+
+        <p class="absent">⟨ No explicit 'which church to join' question or answer recorded in this account ⟩</p>
+      </div>
+    </div>
+
+    <!-- ══════════════ 1838 ══════════════ -->
+    <div class="account-col" style="position:relative;">
+      <div class="account-head" data-popover="pop-1838">
+        <div class="account-year">1838</div>
+        <div class="account-title">Circa 1838 History (JS–History 1:5–20)</div>
+        <div class="account-badges">
+          <span class="badge">Canonized</span>
+          <span class="badge">Most detailed</span>
+          <span class="badge">Published 1842</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.5rem;">▼ Click for context</div>
+      </div>
+      <div class="meta-popover" id="pop-1838">
+        <h3>About this account</h3>
+        <dl>
+          <dt>Date</dt><dd>Dictated circa 1838; first published March 1842 in <em>Times and Seasons</em></dd>
+          <dt>Author / Scribe</dt><dd>Joseph Smith dictated it; scribes James Mulholland and Robert B. Thompson wrote it</dd>
+          <dt>Audience</dt><dd>Public — part of a formal church history; later canonized in the Pearl of Great Price</dd>
+          <dt>Published?</dt><dd>Yes — most widely known account; now scripture (JS–H 1:1–26)</dd>
+          <dt>Key emphasis</dt><dd>Official history of the Church; the rise and progress of the Restoration; which church is right</dd>
+        </dl>
+      </div>
+      <div class="account-body">
+        <p>Some time in the second year after our removal to Manchester, <span data-theme="purpose" data-note="WHY HE PRAYED — 1838: The setting is a regional religious revival. Joseph's unease is about denominational competition — 'which of all these parties are right?' This account frames the vision as the answer to a civic and religious crisis, not primarily a personal spiritual one.">there was in the place where we lived an unusual excitement on the subject of religion. It commenced with the Methodists, but soon became general among all the sects in that region of country.</span> Indeed, the whole district of country seemed affected by it, and great multitudes united themselves to the different religious parties, which created no small stir and division amongst the people.</p>
+
+        <p>I was at this time in my fifteenth year… <span data-theme="purpose" data-note="WHY HE PRAYED — 1838: Joseph's stated question is practical and specific: 'Who of all these parties are right; or, are they all wrong together?' He is not primarily asking for forgiveness — he is asking for guidance on church membership. This distinct emphasis reflects the public, institutional purpose of this account.">In the midst of this war of words and tumult of opinions, I often said to myself: What is to be done? Who of all these parties are right; or, are they all wrong together?</span></p>
+
+        <p>While I was laboring under the extreme difficulties caused by the contests of these parties of religionists, I was one day reading the Epistle of James, first chapter and fifth verse, which reads: <em>If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.</em></p>
+
+        <p>So, in accordance with this, my determination to ask of God, I retired to the woods to make the attempt. It was on the morning of a beautiful, clear day, early in the spring of eighteen hundred and twenty. After I had retired to the place where I had previously designed to go, having looked around me, and finding myself alone, I kneeled down and began to offer up the desires of my heart to God. <span data-theme="opposition" data-note="OPPOSITION — 1838: The most dramatic description of pre-vision opposition. Joseph describes 'some power which entirely overcame me,' binding his tongue, and 'thick darkness' gathering around him. He nearly abandons himself to 'destruction.' This matches the 1835 account in describing pre-vision opposition, but is far more intense and explicit about a dark spiritual force.">I had scarcely done so, when immediately I was seized upon by some power which entirely overcame me, and had such an astonishing influence over me as to bind my tongue so that I could not speak. Thick darkness gathered around me, and it seemed to me for a time as if I were doomed to sudden destruction.</span></p>
+
+        <p><span data-theme="opposition" data-note="OPPOSITION — 1838 (continued): Joseph calls this 'the power of some actual being from the unseen world' — identifying the opposition as a real entity, not merely an internal struggle. This is the most theologically developed treatment of the opposition in any account.">But, exerting all my powers to call upon God to deliver me out of the power of this enemy which had seized upon me, and at the very moment when I was ready to sink into despair and abandon myself to destruction — not to an imaginary ruin, but to the power of some actual being from the unseen world, who had such marvelous power as I had never before felt in any being —</span> just at this moment of great alarm, <span data-theme="light" data-note="THE LIGHT — 1838: 'A pillar of light exactly over my head, above the brightness of the sun, which descended gradually until it fell upon me.' This is the most detailed description of the light's movement — it descends gradually, not suddenly. Compare with 1832 ('came down from above'), 1835 ('a pillar of fire… rested down'), and 1842 ('brilliant light which eclipsed the sun').">I saw a pillar of light exactly over my head, above the brightness of the sun, which descended gradually until it fell upon me.</span></p>
+
+        <p>It no sooner appeared than I found myself delivered from the enemy which held me bound. When the light rested upon me <span data-theme="personages" data-note="WHO APPEARED — 1838: The most explicit description of two beings. One speaks first, calling Joseph by name, and points to the other saying 'This is My Beloved Son. Hear Him!' The Father is thus identified separately from the Son. This is the theological foundation of the Latter-day Saint understanding of the Godhead as distinct, physical beings.">I saw two Personages, whose brightness and glory defy all description, standing above me in the air. One of them spake unto me, calling me by name and said, pointing to the other — <em>This is My Beloved Son. Hear Him!</em></span></p>
+
+        <p>My object in going to inquire of the Lord was to know <span data-theme="church" data-note="WHICH CHURCH — 1838: The 'which church' question is central to this account. Joseph asks explicitly, and the answer is equally explicit: 'I must join none of them, for they were all wrong.' This public-facing account frames the entire vision as the beginning of the Restoration, not a personal spiritual episode.">which of all the sects was right, that I might know which to join. No sooner, therefore, did I get possession of myself, so as to be able to speak, than I asked the Personages who stood above me in the light, which of all the sects was right — and which I should join.</span></p>
+
+        <p><span data-theme="church" data-note="WHICH CHURCH — 1838: The answer is the sharpest condemnation of existing churches across all four accounts: 'all their creeds were an abomination in his sight; those professors were all corrupt.' The 1842 account gives a milder version. The 1832 account says they 'draw near to me with their lips while their hearts are far from me' — but never explicitly says they are all wrong.">I was answered that I must join none of them, for they were all wrong; and the Personage who addressed me said that all their creeds were an abomination in his sight; that those professors were all corrupt; that: "they draw near to me with their lips, but their hearts are far from me, they teach for doctrines the commandments of men, having a form of godliness, but they deny the power thereof."</span></p>
+
+        <p>He again forbade me to join with any of them; and many other things did he say unto me, which I cannot write at this time. When I came to myself again, I found myself lying on my back, looking up into heaven. When the light had departed, I had no strength; but soon recovering in some degree, I went home.</p>
+
+        <p class="absent">⟨ No mention of forgiveness of sins in this account ⟩</p>
+        <p class="absent">⟨ No mention of angels ⟩</p>
+      </div>
+    </div>
+
+    <!-- ══════════════ 1842 ══════════════ -->
+    <div class="account-col" style="position:relative;">
+      <div class="account-head" data-popover="pop-1842">
+        <div class="account-year">1842</div>
+        <div class="account-title">"Church History" — The Wentworth Letter</div>
+        <div class="account-badges">
+          <span class="badge">Shortest</span>
+          <span class="badge">Published</span>
+          <span class="badge">Public audience</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.5rem;">▼ Click for context</div>
+      </div>
+      <div class="meta-popover" id="pop-1842">
+        <h3>About this account</h3>
+        <dl>
+          <dt>Date</dt><dd>Published March 1, 1842 in <em>Times and Seasons</em></dd>
+          <dt>Author / Scribe</dt><dd>Written by Joseph Smith in response to a letter from John Wentworth, editor of the <em>Chicago Democrat</em></dd>
+          <dt>Audience</dt><dd>General public — especially non–Latter-day Saints unfamiliar with the Church</dd>
+          <dt>Published?</dt><dd>Yes — this letter is also the source of the Articles of Faith</dd>
+          <dt>Key emphasis</dt><dd>Concise, clear overview for an outsider. No embellishments. The fullness of the gospel was promised for the future.</dd>
+        </dl>
+      </div>
+      <div class="account-body">
+        <p><span data-theme="purpose" data-note="WHY HE PRAYED — 1842: The motive is framed as intellectual investigation: 'I determined to investigate the subject more fully.' This matches the 1838 tone. The account is brief and written for a general newspaper audience who likely had no prior knowledge of Joseph Smith.">When about fourteen years of age, I began to reflect upon the importance of being prepared for a future state, and upon enquiring about the plan of salvation, I found that there was a great clash in religious sentiment; if I went to one society, they referred me to one plan, and another to another, each one pointing to his own particular creed as the summum bonum of perfection. Considering that all could not be right, and that God could not be the author of so much confusion, I determined to investigate the subject more fully, believing that if God had a church it would not be split up into factions.</span></p>
+
+        <p>Believing the word of God, I had confidence in the declaration of James: "If any man lack wisdom, let him ask of God, who giveth to all men liberally and upbraideth not, and it shall be given him."</p>
+
+        <p>I retired to a secret place in a grove and began to call upon the Lord. While fervently engaged in supplication, my mind was taken away from the objects with which I was surrounded, and I was enwrapped in a heavenly vision and <span data-theme="personages" data-note="WHO APPEARED — 1842: 'Two glorious personages who exactly resembled each other in features and likeness.' This is the most striking physical description of the two beings — they look alike. This detail does not appear in other accounts. The 1842 account is concise and written for outsiders, so the similar appearance may have been emphasized to distinguish this vision clearly from a visit by a single angel.">saw two glorious personages who exactly resembled each other in features and likeness,</span> <span data-theme="light" data-note="THE LIGHT — 1842: 'Surrounded with a brilliant light which eclipsed the sun at noonday.' This matches the core description across all accounts — light brighter than the sun — though the word 'eclipsed' is unique here. The 1842 account is the most compressed description of the light.">surrounded with a brilliant light which eclipsed the sun at noonday.</span></p>
+
+        <p><span data-theme="church" data-note="WHICH CHURCH — 1842: 'They told me that all religious denominations were believing in incorrect doctrines and that none of them was acknowledged of God as his church.' The tone is slightly milder than 1838's 'all their creeds were an abomination.' This may reflect the audience — a newspaper editor who might have found stronger language alienating — but the core message is the same.">They told me that all religious denominations were believing in incorrect doctrines and that none of them was acknowledged of God as his church and kingdom. And I was expressly commanded to "go not after them," at the same time receiving a promise that the fulness of the gospel should at some future time be made known unto me.</span></p>
+
+        <p class="absent">⟨ No opposition or darkness before the vision ⟩</p>
+        <p class="absent">⟨ No mention of forgiveness of sins ⟩</p>
+        <p class="absent">⟨ No mention of angels ⟩</p>
+      </div>
+    </div>
+
+  </div><!-- /accounts-grid -->
+</div><!-- /accounts-wrapper -->
+
+<!-- COMPARISON TABLE -->
+<div class="comparison-section" id="comparison">
+  <h2>Key Elements at a Glance</h2>
+  <div style="overflow-x:auto;">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>1832</th>
+          <th>1835</th>
+          <th>1838</th>
+          <th>1842</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary motive for prayer</strong></td>
+          <td>Forgiveness of sins; spiritual conviction</td>
+          <td>Confusion about which church is right</td>
+          <td>Which church to join</td>
+          <td>Which church is right</td>
+        </tr>
+        <tr>
+          <td><strong>Age given</strong></td>
+          <td><span class="note">"Sixteenth year" (= age 15)</span></td>
+          <td>"About fourteen"</td>
+          <td>"Fifteenth year" / "between 14 and 15"</td>
+          <td>"About fourteen"</td>
+        </tr>
+        <tr>
+          <td><strong>Opposition before the vision</strong></td>
+          <td><span class="no">Not mentioned</span></td>
+          <td><span class="yes">Yes</span> — tongue swollen; heard footsteps</td>
+          <td><span class="yes">Yes</span> — dark power seized him; thick darkness</td>
+          <td><span class="no">Not mentioned</span></td>
+        </tr>
+        <tr>
+          <td><strong>Light description</strong></td>
+          <td>Pillar of light, brighter than sun at noon</td>
+          <td>Pillar of fire above his head</td>
+          <td>Pillar of light over his head, brighter than sun</td>
+          <td>Brilliant light that eclipsed the sun at noon</td>
+        </tr>
+        <tr>
+          <td><strong>Number of beings</strong></td>
+          <td><span class="note">Ambiguous — "the Lord… the Lord" (1 or 2)</span></td>
+          <td><span class="yes">2 explicitly</span></td>
+          <td><span class="yes">2 explicitly</span> — Father introduces Son</td>
+          <td><span class="yes">2 explicitly</span> — "exactly resembled each other"</td>
+        </tr>
+        <tr>
+          <td><strong>Forgiveness of sins</strong></td>
+          <td><span class="yes">Yes</span> — "thy sins are forgiven thee"</td>
+          <td><span class="yes">Yes</span> — "thy sins are forgiven thee"</td>
+          <td><span class="no">Not mentioned</span></td>
+          <td><span class="no">Not mentioned</span></td>
+        </tr>
+        <tr>
+          <td><strong>"Which church?" question answered</strong></td>
+          <td><span class="note">Implied but not asked directly</span></td>
+          <td><span class="note">Raised, but answer not recorded</span></td>
+          <td><span class="yes">Yes</span> — "join none of them; they were all wrong"</td>
+          <td><span class="yes">Yes</span> — "none acknowledged of God as his church"</td>
+        </tr>
+        <tr>
+          <td><strong>Angels mentioned</strong></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span> — "many angels in this vision"</td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Audience</strong></td>
+          <td>Personal (private journal)</td>
+          <td>Informal (a single visitor)</td>
+          <td>Public (official church history)</td>
+          <td>Public (newspaper editor)</td>
+        </tr>
+        <tr>
+          <td><strong>Published in Joseph's lifetime?</strong></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Yes</span> (1842, <em>Times and Seasons</em>)</td>
+          <td><span class="yes">Yes</span> (1842, <em>Times and Seasons</em>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:1.5rem; background:#f5f1eb; border-left:4px solid var(--accent); padding:1rem 1.2rem; border-radius:4px; font-size:.88rem; line-height:1.75;">
+    <strong>Why the differences?</strong> Historians expect that anyone recounting a profound experience across multiple decades, to different audiences and for different purposes, will emphasize different details each time. A private journal entry written to process personal grief (1832) naturally centers on forgiveness. An official church history meant to explain the Restoration to outsiders (1838) naturally centers on denominational confusion. The details that remain constant — a brilliant light, a divine manifestation, a command not to join existing churches — form the core consistent testimony across all accounts.
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="sources-section" id="sources">
+  <h3>Primary Sources</h3>
+  <ol>
+    <li>Joseph Smith, "History, circa Summer 1832" — <a href="https://www.josephsmithpapers.org/paper-summary/history-circa-summer-1832/1" target="_blank">josephsmithpapers.org</a></li>
+    <li>Joseph Smith, "Journal, 9–11 November 1835" — <a href="https://www.josephsmithpapers.org/paper-summary/journal-1835-1836/24" target="_blank">josephsmithpapers.org</a></li>
+    <li>Joseph Smith, "History, circa 1838–1856, volume A-1" [Joseph Smith—History 1:1–26] — Pearl of Great Price; <a href="https://www.josephsmithpapers.org/paper-summary/history-1838-1856-volume-a-1-23-december-1805-30-august-1834/3" target="_blank">josephsmithpapers.org</a></li>
+    <li>Joseph Smith, "Church History [Wentworth Letter]," <em>Times and Seasons</em> 3 (1 March 1842): 706–10 — <a href="https://www.josephsmithpapers.org/paper-summary/church-history-1-march-1842/1" target="_blank">josephsmithpapers.org</a></li>
+  </ol>
+  <h3 style="margin-top:1rem;">Secondary Sources for Further Study</h3>
+  <ol>
+    <li>The Church of Jesus Christ of Latter-day Saints, "First Vision Accounts," <em>Gospel Topics Essays</em> (2016) — <a href="https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/first-vision-accounts" target="_blank">churchofjesuschrist.org</a></li>
+    <li>Steven C. Harper, <em>Joseph Smith's First Vision: A Guide to the Historical Accounts</em> (Salt Lake City: Deseret Book, 2012)</li>
+    <li>Milton V. Backman, <em>Joseph Smith's First Vision: The First Vision in Its Historical Context</em>, 2nd ed. (Salt Lake City: Bookcraft, 1980)</li>
+    <li>Dean C. Jessee, "The Earliest Documented Accounts of Joseph Smith's First Vision," in John W. Welch, ed., <em>Opening the Heavens: Accounts of Divine Manifestations, 1820–1844</em> (Provo and Salt Lake City: BYU Press and Deseret Book, 2005)</li>
+  </ol>
+  <p style="margin-top:1rem;font-size:.78rem;">Account texts sourced from <a href="https://www.churchofjesuschrist.org/study/manual/first-vision-accounts" target="_blank">churchofjesuschrist.org</a> (grammar regularized edition) and Joseph Smith Papers. Contextual annotations are the author's own analysis.</p>
+</div>
+
+<div style="text-align:center;padding:1.2rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);">
+  Built by Gabriel Vestergaard
+</div>
+
+<script>
+// ── Theme filter logic ──
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allSpans   = document.querySelectorAll('[data-theme]');
+let activeThemes = new Set();
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const theme = btn.dataset.theme;
+    if (activeThemes.has(theme)) {
+      activeThemes.delete(theme);
+      btn.classList.remove('active');
+    } else {
+      activeThemes.add(theme);
+      btn.classList.add('active');
+    }
+    applyFilters();
+  });
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  activeThemes.clear();
+  filterBtns.forEach(b => b.classList.remove('active'));
+  applyFilters();
+});
+
+const hintPill = document.getElementById('hintPill');
+
+function applyFilters() {
+  if (activeThemes.size === 0) {
+    document.body.classList.remove('filtering');
+    allSpans.forEach(s => s.classList.remove('active'));
+    hintPill.style.opacity = '0';
+    setTimeout(() => { hintPill.style.display = 'none'; }, 350);
+  } else {
+    document.body.classList.add('filtering');
+    allSpans.forEach(s => {
+      const themes = s.dataset.theme.split(' ');
+      const match = themes.some(t => activeThemes.has(t));
+      s.classList.toggle('active', match);
+    });
+    hintPill.style.display = 'block';
+    requestAnimationFrame(() => { hintPill.style.opacity = '1'; });
+  }
+}
+
+// ── Tooltip logic ──
+const tooltip     = document.getElementById('tooltip');
+const tooltipText = document.getElementById('tooltip-text');
+const tooltipLabel = document.getElementById('tooltip-label');
+
+const themeLabels = {
+  purpose:     'WHY HE PRAYED',
+  light:       'THE LIGHT',
+  personages:  'WHO APPEARED',
+  opposition:  'OPPOSITION / DARKNESS',
+  forgiveness: 'FORGIVENESS OF SINS',
+  church:      'WHICH CHURCH?',
+  angels:      'ANGELS',
+  age:         'AGE NOTE'
+};
+
+allSpans.forEach(span => {
+  span.addEventListener('mouseenter', (e) => {
+    const note = span.dataset.note;
+    if (!note) return;
+    if (!span.classList.contains('active')) return;
+    const theme = span.dataset.theme.split(' ')[0];
+    tooltipLabel.textContent = themeLabels[theme] || theme.toUpperCase();
+    tooltipText.textContent  = note.replace(/^[A-Z\s\/]+—\s*\d*:?\s*/, '').replace(/^[A-Z\s\/]+—\s*/, '');
+    // Show full note
+    tooltipText.textContent = note;
+    tooltip.classList.add('visible');
+    positionTooltip(e);
+  });
+  span.addEventListener('mousemove', positionTooltip);
+  span.addEventListener('mouseleave', () => {
+    tooltip.classList.remove('visible');
+  });
+});
+
+function positionTooltip(e) {
+  const pad = 12;
+  let x = e.clientX + pad;
+  let y = e.clientY + pad;
+  const w = tooltip.offsetWidth  || 280;
+  const h = tooltip.offsetHeight || 80;
+  if (x + w > window.innerWidth  - pad) x = e.clientX - w - pad;
+  if (y + h > window.innerHeight - pad) y = e.clientY - h - pad;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top  = y + 'px';
+}
+
+// ── Active nav link on scroll ──
+const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+const sections = ['accounts','comparison','sources'].map(id => document.getElementById(id));
+
+function updateActiveNav() {
+  const scrollY = window.scrollY + 100;
+  let current = sections[0];
+  sections.forEach(sec => { if (sec && sec.offsetTop <= scrollY) current = sec; });
+  navLinks.forEach(link => {
+    link.classList.toggle('active-section', link.getAttribute('href') === '#' + current.id);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+// Smooth scroll with offset for sticky bars
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    const offset = 48 + 56; // navbar + filter-bar height
+    window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+  });
+});
+
+// ── Account popover (context cards) ──
+document.querySelectorAll('.account-head').forEach(head => {
+  head.addEventListener('click', (e) => {
+    const popId  = head.dataset.popover;
+    const popEl  = document.getElementById(popId);
+    const others = document.querySelectorAll('.meta-popover');
+    others.forEach(p => { if (p !== popEl) p.classList.remove('open'); });
+    popEl.classList.toggle('open');
+
+    // Position below the header
+    const rect = head.getBoundingClientRect();
+    popEl.style.top  = (rect.bottom + window.scrollY + 6) + 'px';
+    popEl.style.left = (rect.left + window.scrollX)       + 'px';
+    e.stopPropagation();
+  });
+});
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.meta-popover').forEach(p => p.classList.remove('open'));
+});
+</script>
+</body>
+</html>
